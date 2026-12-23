@@ -76,13 +76,13 @@
 <main id="feed"></main>
 <div id="menu"><div class="sheet">
   <h3>Opciones</h3>
-  <div id="figstat"></div>
+  <div id="figstat"></div><div id="figmsg" style="font-size:13.5px;color:#9a5800"></div>
   <p>Las figuras del libro no vienen en la app: se cargan una vez desde el archivo que te pasó Claude y quedan guardadas solo en este teléfono.</p>
   <button class="btn" id="load">Cargar figuras del libro</button>
   <button class="btn ghost" id="unload">Quitar figuras del teléfono</button>
   <button class="btn ghost" id="restart">Volver a la primera tarjeta</button>
   <button class="btn ghost" id="closem">Cerrar</button>
-  <input type="file" id="file" accept=".json,application/json" hidden>
+  <input type="file" id="file" hidden>
 </div></div>
 <div id="zoom"><div class="zbar"><span id="zcap"></span><span><button id="zsize">Ampliar</button> <button id="zclose">Cerrar</button></span></div><div id="zwrap"><img id="zimg" alt=""></div></div>
 <script>
@@ -164,12 +164,13 @@ document.getElementById('restart').onclick=()=>{menu.classList.remove('on');go(0
 document.getElementById('unload').onclick=async()=>{await idbPut(null);IMGS={};stat();render();};
 document.getElementById('file').onchange=async e=>{
   const f=e.target.files[0]; if(!f) return;
+  const msg=document.getElementById('figmsg'); menu.classList.add('on'); msg.textContent="Cargando figuras…";
   try{const pack=JSON.parse(await f.text()); const figs=pack&&pack.figs;
     if(!figs||typeof figs!=="object") throw new Error("formato");
     const ok={}; for(const k of Object.keys(figs)) if(typeof figs[k]==="string"&&figs[k].startsWith("data:image/")) ok[k]=figs[k];
     if(!Object.keys(ok).length) throw new Error("vacío");
-    await idbPut(ok); IMGS=ok; stat(); menu.classList.remove('on'); render();
-  }catch(err){alert("Ese archivo no es el de las figuras. Buscá figuras_bosch.json.");}
+    await idbPut(ok); IMGS=ok; stat(); msg.textContent=""; menu.classList.remove('on'); render();
+  }catch(err){msg.textContent="Ese archivo no es el de las figuras. Elegí figuras_bosch.json (suele estar en Descargas).";}
   e.target.value="";
 };
 (async()=>{const p=await idbGet(); if(p) IMGS=p; render();})();
