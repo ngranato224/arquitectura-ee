@@ -7,3 +7,7 @@ Las tarjetas azules resumen, con número de página, el libro *Bosch Automotive 
 Las figuras del libro no están en este repositorio: se cargan desde un archivo propio y quedan guardadas solo en el teléfono.
 
 Abrila en Chrome en el teléfono y elegí **⋮ → Agregar a la pantalla principal** para instalarla. Funciona sin conexión y guarda el progreso en el teléfono.
+
+## También en este repositorio
+
+[ADAS](adas/): el mismo formato de tarjetas con el *Handbook Assisted and Automated Driving* (Winner et al., CC BY-NC-ND 4.0).
